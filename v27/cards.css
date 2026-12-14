@@ -1,0 +1,123 @@
+/* WESTHILL v2.0 — card layout only */
+:is(#service,#company) > .wh-wide > .grid.mt-14 {
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 24px;
+  margin-inline: -1.25rem;
+}
+#service .wh-wide > ul > li > a,
+#company .mt-14 > a {
+  border-radius: 0;
+  box-shadow: none;
+}
+#service .wh-wide > ul > li > a > span:last-of-type > .font-display,
+main + .grid > a .font-display {
+  transition: letter-spacing .45s ease;
+}
+#service .wh-wide > ul > li > a:hover > span:last-of-type > .font-display,
+main + .grid > a:hover .font-display { letter-spacing: -.035em; }
+
+#strength figure {
+  border-width: 1px 0 0;
+  padding: 2rem 0 0;
+}
+#strength figcaption > :last-child { flex-shrink: 0; }
+#strength ol > li { grid-template-columns: clamp(44px,6vw,78px) 1fr; }
+#strength ol > li > span { font-size: clamp(34px,4vw,54px); }
+
+#flow .wh-wide > ol {
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  border: 0;
+  background: transparent;
+}
+#flow ol > li {
+  position: relative;
+  background: transparent;
+  border-top: 1px solid var(--color-border);
+  padding: 1.75rem 0 2.25rem;
+}
+#flow ol > li > span {
+  display: block;
+  font-size: clamp(1.25rem,2.2vw,2rem);
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
+#flow ol > li::before,
+#contact .self-start > a::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .55s ease;
+}
+#flow ol > li:hover::before,
+#contact .self-start > a:is(:hover,:focus-visible)::before { transform: scaleX(1); }
+
+#company #profile {
+  padding: 2.5rem 0 0;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+#contact .self-start {
+  background: transparent;
+  border: none;
+  min-width: 0;
+}
+#contact .self-start > a {
+  position: relative;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+  padding: 1.75rem 0;
+  overflow-wrap: anywhere;
+}
+#contact .self-start > a > span:first-child { flex-shrink: 0; }
+
+@media (min-width:640px) {
+  :is(#service,#company) > .wh-wide > .grid.mt-14 { margin-inline: -2.5rem; }
+}
+@media (min-width:768px) {
+  :is(#service,#company) > .wh-wide > .grid.mt-14 {
+    margin-inline: -2rem;
+    gap: clamp(20px,2.5vw,40px);
+  }
+  #service .wh-wide > ul.grid.mt-14 { grid-template-columns: 1fr 1fr; }
+  #service .wh-wide > ul > li:first-child { grid-column: 1/-1; }
+  #company .wh-wide > .grid.mt-14 { grid-template-columns: 1.85fr 1fr; }
+  #company .mt-14 > a:nth-child(2) { margin-top: 6vw; height: clamp(320px,35vw,480px); }
+  #flow ol > li {
+    display: grid;
+    grid-template-columns: 1fr 2fr 3fr;
+    align-items: baseline;
+    gap: 3vw;
+    padding-block: clamp(32px,3.6vw,56px);
+  }
+  #flow ol > li > :is(h3,p) { margin: 0; }
+  main + .grid:has(> a:nth-child(2)) { grid-template-columns: 1.5fr 1fr; }
+  main + .grid > a { padding-inline: clamp(32px,5vw,70px); }
+}
+@media (min-width:1024px) {
+  :is(#service,#company) > .wh-wide > .grid.mt-14 { margin-inline: -70px; }
+  #service .wh-wide > ul.grid.mt-14 { grid-template-columns: 1.38fr 1fr 1.05fr; }
+  #service .wh-wide > ul > li:first-child { grid-column: auto; }
+  #service .wh-wide > ul > li:nth-child(2) { margin-top: min(8vw,116px); }
+  #service .wh-wide > ul > li:nth-child(3) { margin-top: min(3vw,44px); }
+  #service .wh-wide > ul > li:first-child > a { height: clamp(480px,46vw,660px); }
+  #service .wh-wide > ul > li > a > :is(span:not([aria-hidden]),ul) {
+    left: clamp(20px,2vw,32px);
+    right: clamp(20px,2vw,32px);
+  }
+  #strength .wh-wide > .grid.mt-14 { grid-template-columns: 1.35fr 1fr; }
+  #strength figure { margin-top: 4rem; }
+  #company .mt-14 > a:nth-child(2) { margin-top: min(6vw,90px); }
+  #flow .wh-wide > ol { margin-left: 9%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #flow ol > li::before, #contact .self-start > a::before,
+  #service .wh-wide > ul > li > a > span:last-of-type > .font-display,
+  main + .grid > a .font-display { transition: none; }
+}
